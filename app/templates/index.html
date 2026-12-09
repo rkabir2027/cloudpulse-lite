@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ app_name }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            margin-bottom: 35px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 25px;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #94a3b8;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit, minmax(220px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .healthy {
+            color: #4ade80;
+        }
+
+        .technology {
+            margin-top: 25px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            background: #334155;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .links {
+            margin-top: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <header>
+            <h1>{{ app_name }}</h1>
+            <p class="subtitle">
+                Automated Cloud Deployment Platform
+            </p>
+        </header>
+
+        <section class="grid">
+
+            <div class="card">
+                <h3>Application Status</h3>
+                <p class="value healthy">Operational</p>
+            </div>
+
+            <div class="card">
+                <h3>Application Version</h3>
+                <p class="value">{{ version }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Environment</h3>
+                <p class="value">{{ environment }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Health Endpoint</h3>
+                <p class="value">
+                    <a href="/health">/health</a>
+                </p>
+            </div>
+
+        </section>
+
+        <section class="card technology">
+            <h2>Technology Stack</h2>
+
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">Docker</span>
+                <span class="tag">AWS EC2</span>
+                <span class="tag">Amazon ECR</span>
+                <span class="tag">Terraform</span>
+                <span class="tag">GitHub Actions</span>
+            </div>
+        </section>
+
+        <nav class="links">
+            <a href="/health">Health Check</a>
+            <a href="/api/info">Application Information</a>
+            <a href="https://github.com/rkabir2027/cloudpulse-lite">
+                GitHub Repository
+            </a>
+        </nav>
+
+        <footer>
+            CloudPulse Lite | DevOps Portfolio Project
+        </footer>
+
+    </main>
+</body>
+</html>
