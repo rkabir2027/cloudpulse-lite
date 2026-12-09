@@ -1,0 +1,52 @@
+
+# Git
+.git
+.gitignore
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.pytest_cache/
+
+# Development dependencies and tests
+tests/
+app/requirements-dev.txt
+
+# Environment variables and sensitive files
+**/.env
+**/.env.*
+**/*.pem
+**/*.key
+**/.aws/
+
+# Terraform and infrastructure
+infra/
+**/.terraform/
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfvars
+**/*.tfplan
+
+# CI/CD configuration
+.github/
+
+# Deployment scripts
+scripts/
+
+# Documentation and screenshots
+README.md
+screenshots/
+
+# IDE and operating system files
+.vscode/
+.idea/
+**/.DS_Store
+**/Thumbs.db
+
+# Log files
+**/*.log
