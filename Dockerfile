@@ -4,6 +4,11 @@
 # ==========================================
 FROM python:3.12-slim AS builder
 
+# Apply available operating system updates
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists/*
+
 WORKDIR /build
 
 RUN python -m venv /opt/venv
@@ -14,16 +19,20 @@ COPY app/requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-
 # ==========================================
 # Stage 2: Production runtime
 # ==========================================
 FROM python:3.12-slim AS runtime
 
+# Apply available operating system updates
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    rm -rf /var/lib/apt/lists/*
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PATH="/opt/venv/bin:$PATH" \
-    APP_VERSION="1.0.0" \
+    APP_VERSION="1.0.1" \
     APP_ENV="Production"
 
 WORKDIR /app

@@ -54,3 +54,44 @@ The failed container was identified using docker ps -a and docker logs, removed,
 - Non-root container execution.
 - Multi-stage Docker build.
 - No additional compute infrastructure provisioned during this phase.
+
+## Container Security and Vulnerability Remediation
+
+Amazon ECR Basic Scanning was used to identify vulnerabilities in the CloudPulse Lite Docker image.
+
+### Remediation Process
+
+- Identified vulnerable Debian operating system packages.
+- Refreshed the Python base image.
+- Investigated available Debian security updates.
+- Incorporated OS package upgrades into both Docker build stages.
+- Rebuilt the application as version 1.0.1.
+- Pushed the updated image to Amazon ECR.
+- Rescanned the updated image and compared vulnerability findings.
+
+### Security Results
+
+| Package | Before (1.0.0) | After (1.0.1) |
+|---|---:|---:|
+| OpenSSL | 9 | 0 |
+| glibc | 2 | 0 |
+| util-linux | 4 | 4 |
+| Perl | 0 | 1 |
+| Total HIGH findings | 15 | 5 |
+
+**Net reduction in HIGH severity findings: 66.7%.**
+
+### Security Controls
+
+- Multi-stage Docker builds.
+- Non-root container execution.
+- Private Amazon ECR repository.
+- Immutable image tags.
+- Automated vulnerability scanning.
+- Container health checks.
+
+### Remaining Security Risks
+
+Five HIGH severity findings remain associated with util-linux and Perl. Further patch availability and vulnerability applicability require review.
+
+The application is intended for a controlled learning environment. Production security approval has not been granted.
